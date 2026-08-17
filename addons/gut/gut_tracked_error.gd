@@ -43,7 +43,7 @@ func to_s() -> String:
 
 ## Returns [code]true[/code] if the error is a push_error.
 func is_push_error():
-	return error_type != GutUtils.GUT_ERROR_TYPE and function == &"push_error"
+	return error_type != GutUtils.GUT_ERROR_TYPE and (function == &"push_error" or function.ends_with(&"::push_error"))
 
 
 ## Returns [code]true[/code] if the error is an engine error.  This includes
@@ -54,7 +54,7 @@ func is_engine_error():
 
 
 func is_push_warning():
-	return function == &"push_warning"
+	return function == &"push_warning" or function.ends_with(&"::push_warning")
 
 
 ## Returns [code]true[/code] if the error is a GUT error.  Some fields may not
